@@ -4,7 +4,7 @@ import argparse, base64, json, os, sqlite3, uuid
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, unquote
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get('SKILL_CONSOLE_DATA', str(ROOT / 'data')))
@@ -126,6 +126,14 @@ class Handler(BaseHTTPRequestHandler):
         if not self.trusted(): return self.send(403,{'error':'仅允许本机来源'})
         path=urlparse(self.path).path
         if path=='/api/state':return self.send(200,snapshot())
+        if path.startswith('/evidence/'):
+            root=(DATA/'evidence').resolve()
+            file=(root/unquote(path[len('/evidence/'):])).resolve()
+            allowed={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.pdf':'application/pdf','.json':'application/json; charset=utf-8','.csv':'text/csv; charset=utf-8','.txt':'text/plain; charset=utf-8'}
+            if root not in file.parents or not file.is_file() or file.suffix not in allowed:
+                return self.send(404,{'error':'不存在'})
+            return self.send(200,file.read_bytes(),allowed[file.suffix])
+
         if path.startswith('/uploads/'):
             name=path.removeprefix('/uploads/')
             if '/' in name or '\\' in name or not name or name.startswith('.'):return self.send(404,{'error':'不存在'})
