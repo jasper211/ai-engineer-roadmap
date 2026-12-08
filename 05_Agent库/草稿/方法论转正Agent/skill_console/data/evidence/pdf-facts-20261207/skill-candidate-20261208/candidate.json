@@ -1,0 +1,98 @@
+{
+  "id": "insurance-illustration-facts-candidate",
+  "material_id": "insurance-illustration-facts-candidate-source",
+  "title": "保险计划书事实抽取｜Skill候选",
+  "category": "文档与办公",
+  "kind": "skill",
+  "summary": "单样本验证通过；待独立封装与跨样本验收。逐页、逐表、逐脚注抽取，保留原文、双页码、证据定位及用途限制。",
+  "purpose": "辅助保险计划书事实归档、字段检索和人工复核；不自动补造缺失数据或作业务判断。",
+  "inputs_outputs": "原始22页计划书 → 可筛选字段、逐行表格、原文／双页码／坐标、脚注关联、复核队列及CSV/JSON。",
+  "workflow": "独立语义字典→原文逐页定位→表格列映射→脚注关联→差异留存→人工复核",
+  "examples": "永明万年青星河尊享II，5年缴，第6年起提取方案。",
+  "dependencies": "本机PyMuPDF与pdfplumber；本样本无需OCR。",
+  "limitations": "仅验证永明22页文字型计划书。93字段不是所有计划书的固定字段数；73字段未发现抽取问题，20字段用途受限。尚未验证多公司、多版式、扫描件；不等于逐格人工验收或通用Skill验收。",
+  "compatibility": "拟封装为Codex Skill；当前仅工作台收录，未安装，未修改U20/U071逻辑。",
+  "evidence": "/Users/a112233/Desktop/Jasper工作文档（不含EA项目）/Jasper AI协同经验引擎/AI工程能力整改项目/05_Agent库/草稿/方法论转正Agent/skill_console/data/evidence/pdf-facts-20261207/full-v5/index.html",
+  "verification": "本轮22页原页视觉核查；726行按原PDF坐标重新取回一致。脚注按直接符号、语义说明、整表背景分开；17个指标重新整理脚注关联。",
+  "install_ready": false,
+  "source_url": "http://127.0.0.1:8769/evidence/pdf-facts-20261207/full-v5/index.html",
+  "status": "备选",
+  "validation_scope": {
+    "fields": 93,
+    "field_status": {
+      "已核对": 73,
+      "用途受限": 20
+    },
+    "pages_visual_reviewed": 22,
+    "spatial_rows_checked": 726,
+    "amount_cells_checked": 4994,
+    "extraction_mismatches": 0,
+    "formula_checks": 1518,
+    "passed_formula_checks": 1422,
+    "failed_formula_checks": 96,
+    "difference_rows": 94,
+    "unique_difference_checks_excluding_age_repeats": 87,
+    "difference_range": [
+      -1,
+      1
+    ],
+    "cross_scenario_differences": 6,
+    "human_issue_groups": 6,
+    "footnote_fields_refined": 17,
+    "source_sha256": "fdc3ced49648aeb832cd3ea345d7f26c574949362e2d507c1ce198009c7cc8ea",
+    "source_unchanged": true,
+    "numeric_values_changed": 0,
+    "project_logic_changed": false,
+    "human_accepted": false,
+    "scope": "93字段原页语义核对、22页视觉检查、726行坐标重取、4994金额检查；未宣称人工逐格目检及业务验收。"
+  },
+  "previous_report": "/Users/a112233/Desktop/Jasper工作文档（不含EA项目）/Jasper AI协同经验引擎/AI工程能力整改项目/05_Agent库/草稿/方法论转正Agent/skill_console/data/evidence/pdf-facts-20261207/full-v4/index.html",
+  "decision_receipt": {
+    "authorized_groups": [
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "H05",
+      "H06"
+    ],
+    "current_handling_confirmed": [
+      "H01",
+      "H02",
+      "H04"
+    ],
+    "formal_rules_required": [
+      "H03"
+    ],
+    "source_replacement_needed": [
+      "H05"
+    ],
+    "conditional_future_material": [
+      "H06"
+    ],
+    "external_messages_sent": false,
+    "production_logic_changed": false,
+    "numeric_values_changed": 0,
+    "human_business_acceptance": false,
+    "timestamp": "2026-12-08T05:22:23.984750+00:00"
+  },
+  "revision": "candidate-20261208",
+  "skill_path": "",
+  "license": "本地自建候选；原始计划书权益归原权利人。",
+  "validation_status": "单样本验证通过；待封装与跨样本验收",
+  "installation_status": "未封装、未安装",
+  "related_trial_id": "pdf-facts-trial-20261207",
+  "next_steps": [
+    "固化字段字典、页码定位、脚注关联和差异复核规则",
+    "独立封装SKILL.md与可复现脚本",
+    "跨公司、版式及扫描件验证后再申请安装"
+  ],
+  "tags": [
+    "PDF",
+    "保险计划书",
+    "事实抽取",
+    "脚注",
+    "证据",
+    "人工复核"
+  ]
+}
