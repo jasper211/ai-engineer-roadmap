@@ -1,0 +1,51 @@
+{
+  "id": "oxr-document-parser-trial-20261210",
+  "material_id": "636ebbf7d4d549248013aad14c1df79b",
+  "title": "OXR｜保险PDF六页对比试用",
+  "category": "文档与办公",
+  "source_url": "https://github.com/SoMarkAI/OXR",
+  "revision": "remote-free-api-20261210-unpinned",
+  "skill_path": "",
+  "kind": "tool",
+  "summary": "6页解析成功；220个计划书金额一致、20个小册子金额/币种核对匹配。默认输出缺印刷页码/部分页脚，脚注关系须补建；仅工具备选，未安装。",
+  "purpose": "评估复杂表格和文档结构识别，作为现有PDF事实取证的候选解析引擎。",
+  "inputs_outputs": "三类PDF各2页→原始API JSON/Markdown、原页、双页码映射、逐格对照与待复核事项。",
+  "workflow": "原件哈希→截页→现有方式基线→OXR远端串行→原图重点核查→差异留证。",
+  "examples": "计划书II PDF2/5；小册子III PDF9/27；条款III PDF10/17。",
+  "dependencies": "本轮仅curl及现有PyMuPDF/pdfplumber；使用官方免费.cn远端API；无新依赖安装。本地模型部署需另评估。",
+  "limitations": "默认页脚过滤；脚注标号变化及未自动关联；无跨页验证；有429与网络重试；远端权重版本未提供。",
+  "compatibility": "可未来封装CLI/API Skill；当前未安装、未接入项目运行。",
+  "license": "上游自定义OXR许可；正式使用前核对附加条款。",
+  "evidence": "/Users/a112233/Desktop/Jasper工作文档（不含EA项目）/Jasper AI协同经验引擎/AI工程能力整改项目/05_Agent库/草稿/方法论转正Agent/skill_console/data/evidence/oxr-trial-20261210/index.html",
+  "verification": "22行220个金额逐格对照0差异；41项重点金额/条件文本匹配。44个加总检查发现4项-1美元差异涉及2行，原值保留。6页原图已查看，非全部字符人工验收。",
+  "install_ready": false,
+  "installation_status": "未安装",
+  "validation_status": "小样本完成；存在证据缺口，不通过直接替换验收",
+  "validation_scope": {
+    "status": "小样本技术验证完成；有证据缺口，不通过直接替换验收",
+    "pages": 6,
+    "api_success": 6,
+    "amount_cells_compared": 220,
+    "amount_mismatches": 0,
+    "brochure_currency_amount_checks": 20,
+    "arithmetic_checks": 44,
+    "arithmetic_differences": 4,
+    "difference_rows": 2,
+    "printed_page_retained": 0,
+    "installed": false,
+    "production_changed": false,
+    "business_accepted": false,
+    "limit": "6页非全量，数字对照为双路径机器比较加原图重点目检，非逐字符人工验收；远端未返回权重版本哈希"
+  },
+  "tags": [
+    "PDF",
+    "OCR",
+    "表格",
+    "脚注",
+    "证据",
+    "试用"
+  ],
+  "trial_reports": [
+    "http://127.0.0.1:8769/evidence/oxr-trial-20261210/index.html"
+  ]
+}
