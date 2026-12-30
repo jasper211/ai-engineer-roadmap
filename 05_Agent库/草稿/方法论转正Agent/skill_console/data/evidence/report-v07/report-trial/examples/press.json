@@ -1,0 +1,523 @@
+{
+  "mode": "internal_sync",
+  "origin": "simulation",
+  "title": "维修中心　 /　 服务试点复盘",
+  "date": "模拟专刊",
+  "audience": "仅限内部管理层传阅",
+  "scope": "教学案例 · 数据虚构",
+  "facts": [
+    {
+      "id": "book",
+      "name": "预约客户",
+      "label": "预约客户",
+      "source": "a",
+      "value": 80,
+      "status": "模拟",
+      "basis": "预约客户",
+      "unit": "人"
+    },
+    {
+      "id": "seen",
+      "name": "到店客户",
+      "label": "到店客户",
+      "source": "a",
+      "value": 60,
+      "status": "模拟",
+      "basis": "到店客户",
+      "unit": "人"
+    },
+    {
+      "id": "goal",
+      "name": "到店参考",
+      "label": "到店参考",
+      "source": "a",
+      "value": 70,
+      "status": "模拟",
+      "basis": "到店参考",
+      "unit": "人"
+    },
+    {
+      "id": "parts",
+      "name": "物料",
+      "label": "物料",
+      "source": "b",
+      "value": 20,
+      "status": "模拟",
+      "basis": "物料",
+      "unit": "千元"
+    },
+    {
+      "id": "hours",
+      "name": "人工",
+      "label": "人工",
+      "source": "b",
+      "value": 10,
+      "status": "模拟",
+      "basis": "人工",
+      "unit": "千元"
+    },
+    {
+      "id": "refund",
+      "name": "回收抵扣",
+      "label": "回收抵扣",
+      "source": "b",
+      "value": -12,
+      "status": "模拟",
+      "basis": "回收抵扣",
+      "unit": "千元"
+    },
+    {
+      "id": "net",
+      "name": "净支出",
+      "label": "净支出",
+      "source": "b",
+      "value": 18,
+      "status": "推算",
+      "basis": "净支出",
+      "unit": "千元",
+      "formula": "parts+hours+refund"
+    },
+    {
+      "id": "miss",
+      "name": "遗漏",
+      "label": "遗漏",
+      "source": "c",
+      "value": "遗漏",
+      "status": "模拟",
+      "basis": "遗漏",
+      "kind": "term"
+    },
+    {
+      "id": "effect",
+      "name": "后果",
+      "label": "后果",
+      "source": "c",
+      "value": "后果",
+      "status": "模拟",
+      "basis": "后果",
+      "kind": "term"
+    },
+    {
+      "id": "change",
+      "name": "改法",
+      "label": "改法",
+      "source": "c",
+      "value": "改法",
+      "status": "模拟",
+      "basis": "改法",
+      "kind": "term"
+    },
+    {
+      "id": "rate",
+      "name": "资料齐备率",
+      "label": "资料齐备率",
+      "source": "c",
+      "value": 40,
+      "status": "模拟",
+      "basis": "资料齐备率",
+      "unit": "%"
+    },
+    {
+      "id": "target",
+      "name": "试行参考",
+      "label": "试行参考",
+      "source": "c",
+      "value": 80,
+      "status": "建议",
+      "basis": "试行参考",
+      "unit": "%"
+    },
+    {
+      "id": "desk",
+      "name": "接待组岗位",
+      "label": "接待组岗位",
+      "source": "d",
+      "value": "接待组",
+      "status": "模拟",
+      "basis": "接待组岗位",
+      "kind": "person"
+    },
+    {
+      "id": "repair",
+      "name": "维修组岗位",
+      "label": "维修组岗位",
+      "source": "d",
+      "value": "维修组",
+      "status": "模拟",
+      "basis": "维修组岗位",
+      "kind": "person"
+    },
+    {
+      "id": "qa",
+      "name": "质检组岗位",
+      "label": "质检组岗位",
+      "source": "d",
+      "value": "质检组",
+      "status": "模拟",
+      "basis": "质检组岗位",
+      "kind": "person"
+    },
+    {
+      "id": "mon",
+      "name": "周一排期",
+      "label": "周一排期",
+      "source": "d",
+      "value": "周一",
+      "status": "模拟",
+      "basis": "周一排期",
+      "kind": "date"
+    },
+    {
+      "id": "wed",
+      "name": "周三排期",
+      "label": "周三排期",
+      "source": "d",
+      "value": "周三",
+      "status": "模拟",
+      "basis": "周三排期",
+      "kind": "date"
+    },
+    {
+      "id": "fri",
+      "name": "周五排期",
+      "label": "周五排期",
+      "source": "d",
+      "value": "周五",
+      "status": "模拟",
+      "basis": "周五排期",
+      "kind": "date"
+    }
+  ],
+  "actions": [
+    {
+      "id": "a",
+      "source": "d",
+      "owner": "desk",
+      "due": "mon",
+      "task": "核对机型",
+      "proof": "去重清单",
+      "dependency": "先取得接待登记",
+      "status": "拟议",
+      "label": "核记录"
+    },
+    {
+      "id": "b",
+      "source": "d",
+      "owner": "repair",
+      "due": "wed",
+      "task": "按新表接单",
+      "proof": "库存核对单",
+      "dependency": "清单核完再试",
+      "status": "拟议",
+      "label": "试接单"
+    },
+    {
+      "id": "c",
+      "source": "d",
+      "owner": "qa",
+      "due": "fri",
+      "task": "抽查承诺时间",
+      "proof": "延期原因表",
+      "dependency": "试单后复核",
+      "status": "拟议",
+      "label": "查偏差"
+    }
+  ],
+  "pages": [
+    {
+      "source": "a",
+      "covers": [
+        "a",
+        "b"
+      ],
+      "credit": "模拟接待登记、费用试算和观察笔记",
+      "label": "推广前要核对的问题",
+      "boundary": "这笔账只说明试点支出。还缺维修改善前后的返修率和等待时间，不能据此判断是否值得扩点。",
+      "columns": [
+        [
+          {
+            "kind": "paragraph",
+            "source": "a",
+            "text": "本期预约有 **{book}**，实际到店 **{seen}**。如果按预约人数排满工位，临时上门的客户反而要等。建议先把预约和实际到店分开记录。"
+          },
+          {
+            "kind": "heading",
+            "source": "a",
+            "text": "客户到店后怎样统计"
+          },
+          {
+            "kind": "graph",
+            "heading": "实际到店低于参考人数",
+            "source": "a",
+            "type": "bar",
+            "ids": [
+              "book",
+              "seen"
+            ],
+            "caption": "红线为排班参考。预约和到店有重合，不能相加。",
+            "reference": "goal",
+            "hint": "模拟资料，仅供内部试用。"
+          },
+          {
+            "kind": "paragraph",
+            "heading": "同一个客户，可能留下多张工单",
+            "source": "a",
+            "text": "客户带了手机和电脑，前台分别开单。排接待岗时按客户计，排维修岗时要再看每张工单需要多久。原记录没有维修时长，暂时不能据此推算工位缺口。"
+          },
+          {
+            "kind": "table",
+            "source": "a",
+            "heading": "同一个客户在各处怎样登记",
+            "widths": [
+              24,
+              38,
+              38
+            ],
+            "rows": [
+              [
+                "环节",
+                "记录对象",
+                "如何核对"
+              ],
+              [
+                "预约",
+                "客户",
+                "合并改期记录"
+              ],
+              [
+                "到店",
+                "到店客户",
+                "区分临时到店"
+              ],
+              [
+                "维修",
+                "设备",
+                "按设备核工时"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "source": "a",
+            "text": "本期只比较同批客户的预约和到店情况。工单数量单列，不参与人数比较。"
+          }
+        ],
+        [
+          {
+            "kind": "heading",
+            "source": "b",
+            "text": "回收款到账后，试点仍需承担{net}"
+          },
+          {
+            "kind": "paragraph",
+            "source": "b",
+            "text": "维修物料和工时都要先付，回收款能抵掉部分支出。决定是否继续之前，先确认回收价格和付款时间。"
+          },
+          {
+            "kind": "graph",
+            "heading": "回收抵扣后的支出",
+            "source": "b",
+            "type": "waterfall",
+            "ids": [
+              "parts",
+              "hours",
+              "refund"
+            ],
+            "caption": "横向色块表示从上笔余额到本笔余额的变化。灰色为抵扣，红色为净额。",
+            "total": "net",
+            "hint": "模拟资料，仅供内部试用。"
+          },
+          {
+            "kind": "paragraph",
+            "heading": "客户等得久，也可能是前台估时过早",
+            "source": "b",
+            "text": "例如客户报修屏幕时，前台只按换屏工时报了取机时间。拆机后才发现配件缺货。客户已经请假来取机，即使最终费用不变，也要额外跑一趟。"
+          },
+          {
+            "kind": "graph",
+            "type": "chain",
+            "source": "c",
+            "heading": "为什么承诺的时间没有兑现",
+            "hint": "按一次接待记录梳理。",
+            "nodes": [
+              [
+                "预约",
+                "机型不详"
+              ],
+              [
+                "备件",
+                "库存不明"
+              ],
+              [
+                "交付",
+                "临时延期"
+              ]
+            ],
+            "caption": "先核配件，再约时间。"
+          },
+          {
+            "kind": "note",
+            "source": "c",
+            "text": "建议在派单前复述机型和故障，再请客户确认。"
+          }
+        ]
+      ]
+    },
+    {
+      "source": "c",
+      "covers": [
+        "c",
+        "d"
+      ],
+      "credit": "模拟访谈与拟议排班表",
+      "boundary": "分工和排期均为提议。试单结果与后续预算需要另行确认。",
+      "columns": [
+        [
+          {
+            "kind": "part",
+            "source": "c",
+            "text": "试用安排 · 从登记到抽查"
+          },
+          {
+            "kind": "section",
+            "source": "c",
+            "text": "试行前先把机型和故障记录完整"
+          },
+          {
+            "kind": "paragraph",
+            "source": "c",
+            "text": "抽查发现，客户常要在到店后再讲一遍故障。接待人员可以在预约时复述机型，请客户确认后，再把记录交给维修人员。"
+          },
+          {
+            "kind": "graph",
+            "heading": "接待记录有多少能直接使用",
+            "source": "c",
+            "type": "scale",
+            "ids": [
+              "rate"
+            ],
+            "caption": "以抽查工单为分母。红线是团队讨论的目标，尚未作为考核要求。",
+            "reference": "target",
+            "hint": "模拟资料，仅供内部试用。"
+          },
+          {
+            "kind": "graph",
+            "type": "stair",
+            "source": "c",
+            "heading": "接待单交接次序",
+            "hint": "由接待人员先确认。",
+            "nodes": [
+              [
+                "机型",
+                "按铭牌登记"
+              ],
+              [
+                "配件",
+                "按型号核查库存"
+              ],
+              [
+                "取机",
+                "约定回电时间"
+              ]
+            ],
+            "caption": "记录缺件和延期原因。"
+          },
+          {
+            "kind": "paragraph",
+            "heading": "什么情况下暂缓推广",
+            "source": "c",
+            "text": "如果前台能填好机型，系统库存却仍与实物不符，就先查出库登记。此时增加接待培训解决不了缺件问题。"
+          },
+          {
+            "kind": "note",
+            "source": "c",
+            "text": "只有在同一批工单上复查后，才能评价新做法。资料齐备率不能代替维修质量。"
+          }
+        ],
+        [
+          {
+            "kind": "section",
+            "source": "d",
+            "text": "先试用一轮，再决定是否扩到其他门店"
+          },
+          {
+            "kind": "paragraph",
+            "source": "d",
+            "text": "建议先用现有表格记录，待质检人员复盘后再讨论系统改造。以下排期供团队确认。"
+          },
+          {
+            "kind": "graph",
+            "heading": "各组分别核对什么",
+            "source": "d",
+            "type": "roles",
+            "ids": [
+              "desk",
+              "repair",
+              "qa"
+            ],
+            "caption": "由接待发起，维修核实，质检独立复查。",
+            "root": "试点门店",
+            "details": [
+              "客户和设备",
+              "库存和交付",
+              "偏差和原因"
+            ],
+            "hint": "模拟资料，仅供内部试用。"
+          },
+          {
+            "kind": "actions",
+            "heading": "例会要带回哪些材料",
+            "source": "d",
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "kind": "note",
+            "source": "d",
+            "text": "复盘时检查接手人员能否找到原始记录。"
+          }
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "a",
+      "locator": "模拟访谈 · 接待",
+      "anchor": "预约与返厂单混计，预约八十，实际到店六十，参考七十。",
+      "disposition": "include"
+    },
+    {
+      "id": "b",
+      "locator": "模拟测算 · 成本",
+      "anchor": "物料二十、工时十、回收十二，单位千元。",
+      "disposition": "include"
+    },
+    {
+      "id": "c",
+      "locator": "模拟观察 · 接待",
+      "anchor": "接待未问机型，资料齐备率四成，团队建议以八成为参考。",
+      "disposition": "include"
+    },
+    {
+      "id": "d",
+      "locator": "模拟分工 · 排期",
+      "anchor": "接待组周一复核，维修组周三试用，质检组周五抽查。",
+      "disposition": "include"
+    }
+  ],
+  "layout": "press",
+  "headline": "先核对实际到店人数，再安排工位",
+  "subhead": "接待流程、维修试点与回访安排",
+  "running": "维修中心　/　模拟复盘",
+  "inventory": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "expectedActions": 3
+}
