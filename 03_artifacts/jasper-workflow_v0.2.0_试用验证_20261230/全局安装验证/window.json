@@ -1,0 +1,182 @@
+{
+  "thread": "01a2ca8b-7932-7161-b8a5-66e5da753506",
+  "turn": "01a2ca8b-7975-7483-826c-6d483c2e5a69",
+  "scope": "Codex 新建无项目任务，点名 $jasper-workflow，未提供路径",
+  "commands": [
+    {
+      "id": "exec-f17c3337-bbb8-4613-ac40-3b740d06101f",
+      "command": "/bin/zsh -lc \"python3 -B /Users/a112233/.codex/skills/jasper-workflow/scripts/workflow.py plan 'OB知识库提取新产品册子和保单条款，只做候选'\"",
+      "exitCode": 0,
+      "result": {
+        "status": "preview",
+        "task": "OB知识库提取新产品册子和保单条款，只做候选",
+        "route": "ob",
+        "policy": "本地试用，只生成独立审阅材料，不写原项目或对外操作",
+        "title": "OB 产品资料提取",
+        "version": "0.2.0",
+        "why": [
+          "产品册子",
+          "保单条款",
+          "ob知识库",
+          "产品册"
+        ],
+        "selected": "suggestion",
+        "inputs": [],
+        "recommendation": {
+          "primary": "ob-insurance-course",
+          "reason": "按 OB 规范整理手册和保单条款，先查重、核版本，再形成库外候选。",
+          "optional": [],
+          "entries": {
+            "ob-insurance-course": {
+              "local": [
+                {
+                  "path": "/Users/a112233/.codex/skills/ob-insurance-course/SKILL.md",
+                  "sha256": "9b72b8bdd34d78b462a39288fcfee994ebaa56cc94296be916759ecc54f09519"
+                }
+              ],
+              "records": []
+            }
+          },
+          "execution": "仅推荐，需由宿主核实并调用。默认不写库、不上传。"
+        },
+        "run": null,
+        "seq": 0,
+        "plan": [
+          "scope",
+          "identify",
+          "read_pdf",
+          "ob_extract",
+          "reconcile",
+          "check"
+        ],
+        "next": {
+          "id": "scope",
+          "title": "界定交付",
+          "brief": "确认最终读者、成果、范围、禁区与本次停止点。已有清楚答案直接使用。",
+          "output": "范围记录与通过条件",
+          "options": [
+            "grilling",
+            "grill-me",
+            "grill-with-docs",
+            "to-questionnaire"
+          ]
+        },
+        "candidates": {
+          "grilling": {
+            "local": [
+              {
+                "path": "/Users/a112233/.codex/skills/grilling/SKILL.md",
+                "sha256": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb"
+              }
+            ],
+            "records": []
+          },
+          "grill-me": {
+            "local": [
+              {
+                "path": "/Users/a112233/.codex/skills/grill-me/SKILL.md",
+                "sha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
+              }
+            ],
+            "records": []
+          },
+          "grill-with-docs": {
+            "local": [],
+            "records": []
+          },
+          "to-questionnaire": {
+            "local": [],
+            "records": []
+          }
+        },
+        "gate": null,
+        "receipts": []
+      }
+    },
+    {
+      "id": "exec-98dd3e57-31f8-4587-bbe7-681ac2163723",
+      "command": "/bin/zsh -lc \"python3 -B /Users/a112233/.codex/skills/jasper-workflow/scripts/workflow.py plan '录音逐字稿做提案PPT'\"",
+      "exitCode": 0,
+      "result": {
+        "status": "preview",
+        "task": "录音逐字稿做提案PPT",
+        "route": "deck",
+        "policy": "本地试用，只生成独立审阅材料，不写原项目或对外操作",
+        "title": "演示材料制作",
+        "version": "0.2.0",
+        "why": [
+          "提案ppt"
+        ],
+        "selected": "suggestion",
+        "inputs": [],
+        "recommendation": {
+          "primary": "deck",
+          "reason": "录音提案需完整逐字稿。修复现成 PPTX 直接核原稿。",
+          "optional": [],
+          "entries": {
+            "deck": {
+              "local": [
+                {
+                  "path": "/Users/a112233/.codex/skills/deck/SKILL.md",
+                  "sha256": "7e2f01ca054fc8cf11289e6fcd8c37fb8a6e11f6045b404ac763c721aad2cb10"
+                }
+              ],
+              "records": []
+            }
+          },
+          "execution": "仅推荐，需由宿主核实并调用。默认不写库、不上传。"
+        },
+        "run": null,
+        "seq": 0,
+        "plan": [
+          "scope",
+          "outline",
+          "recording",
+          "check"
+        ],
+        "next": {
+          "id": "scope",
+          "title": "界定交付",
+          "brief": "确认最终读者、成果、范围、禁区与本次停止点。已有清楚答案直接使用。",
+          "output": "范围记录与通过条件",
+          "options": [
+            "grilling",
+            "grill-me",
+            "grill-with-docs",
+            "to-questionnaire"
+          ]
+        },
+        "candidates": {
+          "grilling": {
+            "local": [
+              {
+                "path": "/Users/a112233/.codex/skills/grilling/SKILL.md",
+                "sha256": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb"
+              }
+            ],
+            "records": []
+          },
+          "grill-me": {
+            "local": [
+              {
+                "path": "/Users/a112233/.codex/skills/grill-me/SKILL.md",
+                "sha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
+              }
+            ],
+            "records": []
+          },
+          "grill-with-docs": {
+            "local": [],
+            "records": []
+          },
+          "to-questionnaire": {
+            "local": [],
+            "records": []
+          }
+        },
+        "gate": null,
+        "receipts": []
+      }
+    }
+  ]
+}

@@ -236,7 +236,7 @@ const texts={
 const receipts={'4d7f391eb3a4410ca48f90fd18fcfacd':'firecrawl-u071-20261014/原件验证结果.html','oxr-document-parser-trial-20261210':'oxr-trial-20261210/index.html','f195164dce0b4047877be0d4d78890c9':'jev-real-batch-20261023/验证报告.html','dca6b31a80f84705a2d56b72b0aa294c':'scrapling-u20-20261204/验证报告.html'};
 function example(s){
  if(s.id==='local-ob-insurance-course'&&installed(s)&&['V','W'].includes(view)&&!searchAll()&&s.body.course_example)return s.body.course_example;
- if(trial(s)&&['jasper-workflow-trial-v020','insurance-illustration-facts-candidate'].includes(s.id))return s.body.examples;
+ if(trial(s)&&s.id==='insurance-illustration-facts-candidate')return s.body.examples;
  if(s.directory.local==='dependency')return texts['grill-me'];
  if(s.directory.local==='check'&&registered(s))return '请只读核查「'+s.title+'」的本机入口、路径与登记信息，先不要重新安装或执行。';
  if(installed(s))return texts[name(s)]||texts[s.id]||s.body.examples;
@@ -339,7 +339,7 @@ function detail(s){
  if(prompt.includes('\n来源 '))sample.append(node('small','复制时附来源链接'));
  d.append(sample);
  const links=node('div',undefined,'links');
- if(b.source_url&&b.installation_result?.method!=='登记既有本机安装')links.append(link(b.source_url,b.source_url.includes('/evidence/')?'查看试用与证据':b.source_url.includes('github.com')?'GitHub 来源':'查看来源'));
+ if(b.source_url&&b.installation_result?.method!=='登记既有本机安装')links.append(link(b.source_url,b.installation_result?.new_window_verified?'查看安装与调用验证':b.source_url.includes('/evidence/')?'查看试用与证据':b.source_url.includes('github.com')?'GitHub 来源':'查看来源'));
  if(s.id==='jasper-workflow-trial-v020'&&b.package_url){
   const download=node('a','下载 v0.2.0 试用包');
   download.href='/uploads/jasper-workflow-v0.2.0.zip';download.download='jasper-workflow-v0.2.0.zip';links.append(download)
@@ -347,7 +347,7 @@ function detail(s){
  if(receipts[s.id])links.append(link('/evidence/'+receipts[s.id],'查看验证报告'));
  if(s.id==='mattpocock-grill-me')links.append(link('https://github.com/mattpocock/skills/blob/'+b.revision+'/skills/productivity/grill-me/SKILL.md','已登记版本'));
  d.append(links);
- const localNote=local(s)&&b.installation_result?.method==='登记既有本机安装'?'已安装并收录。'+b.validation_scope:m.local==='check'?'未匹配到唯一的本机入口，请复查路径与文件名。':local(s)?(m.local==='dependency'?'配套依赖已安装，使用 grill-me 调用。':registered(s)?'已安装，已有工作台接入记录。':'已安装，待材料复测。')+' 本次仅核对入口文件。':s.status;
+ const localNote=installed(s)&&registered(s)&&b.installation_result?.new_window_verified?b.validation_scope:local(s)&&b.installation_result?.method==='登记既有本机安装'?'已安装并收录。'+b.validation_scope:m.local==='check'?'未匹配到唯一的本机入口，请复查路径与文件名。':local(s)?(m.local==='dependency'?'配套依赖已安装，使用 grill-me 调用。':registered(s)?'已安装，已有工作台接入记录。':'已安装，待材料复测。')+' 本次仅核对入口文件。':s.status;
  d.append(section('使用与核查',facts({directory:tierName(s),status:localNote,path:m.path,io:b.inputs_outputs,limit:b.limitations,fit:b.compatibility},{directory:'所在分层',status:'当前状态',path:'本机入口',io:b.slug?'建议交付':'输入输出',limit:'使用边界',fit:'适配说明'})));
  if(!b.slug)d.append(facts(b,{purpose:'适用场景',workflow:'工作流程',...(b.examples===prompt?{}:{examples:'原始示例'})}));
  const tech=node('details');tech.append(node('summary','版本、依赖与验证凭据'),facts({orig:s.status,desc:b.installation_status},{orig:'原始登记',desc:'登记说明'}),facts(b,{recommendation_priority:'推荐优先级',kind:'资源类型',maintenance:'维护情况',permission_risk:'执行风险',classification_reason:'分类依据',verified_at:'核验日期',validation_scope:'验证范围',installation_result:'接入记录',superseded:'取代记录',recommendation:'收录建议',verification:'核验结论',dependencies:'依赖费用',license:'许可证',tags:'标签',revision:'分析版本',skill_path:'入口路径',evidence:'分析依据'}));d.append(tech);
