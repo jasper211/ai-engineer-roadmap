@@ -203,8 +203,8 @@
     "role": "字段核查"
   },
   "insurance-illustration-facts-candidate": {
-    "tier": "core",
-    "reason": "保留字段、原文、页码、脚注和复核记录。OXR 只辅助识别。"
+    "tier": "special",
+    "reason": "已有抽取结果需要独立复核时使用。OB 产品资料提取首选 OB Insurance Course。"
   },
   "pdf-iii-trial-20261208": {
     "tier": "linked",
@@ -213,8 +213,8 @@
     "role": "扩展样本"
   },
   "oxr-document-parser-trial-20261210": {
-    "tier": "core",
-    "reason": "本地有入口，库中仍为工具备选。复杂表格识别后回到原页核对。",
+    "tier": "special",
+    "reason": "仅在扫描页或复杂表格读不清时辅助识别，传送材料前核实授权。",
     "entry": "oxr-document-parser"
   },
   "mattpocock-grill-me": {
@@ -262,8 +262,10 @@
     "reason": "默认展示 0.7 试用版，旧版本保留用于对照与回退。"
   },
   "jasper-workflow-trial-v010": {
-    "tier": "core",
-    "reason": "保留统一工作流试用入口，按需采用其他方法。尚未正式安装。"
+    "tier": "linked",
+    "parent": "jasper-workflow-trial-v020",
+    "role": "v0.1.0",
+    "reason": "原版试用包与证据保留，已有任务可按原记录续接。"
   },
   "mattpocock-ask-matt": {
     "tier": "alt",
@@ -684,6 +686,10 @@
   },
   "local-ob-insurance-course": {
     "tier": "core",
-    "reason": "审核港险培训课件时，按产品代际和算例回查原页、条款、金额与脚注，标清缺件和冲突。只需抽取字段时可选保险 PDF 事实抽取。"
+    "reason": "OB 产品小册子、手册和保单条款深度提取首选。核对原件并准备入库候选，课件按指定阶段审核。"
+  },
+  "jasper-workflow-trial-v020": {
+    "tier": "core",
+    "reason": "按交付物选择能力和留证方式，解压试用，未安装。"
   }
 }

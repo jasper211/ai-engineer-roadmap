@@ -5,13 +5,18 @@ from directory_layers import describe, LAYERS
 
 class TestLayers(unittest.TestCase):
  def test_map(self):
-  self.assertEqual(Counter(m['tier'] for m in LAYERS.values()),dict(core=35,special=34,alt=28,rule=24,early=9,paused=14,pending=2,linked=13))
+  self.assertEqual(Counter(m['tier'] for m in LAYERS.values()),dict(core=33,special=36,alt=28,rule=24,early=9,paused=14,pending=2,linked=14))
   for k,m in LAYERS.items():
-   if m['tier']=='linked': self.assertEqual(LAYERS[m['parent']]['tier'],'core')
+   if m['tier']=='linked': self.assertEqual(LAYERS[m['parent']]['tier'],'special' if m['parent']=='insurance-illustration-facts-candidate' else 'core')
    if 'related' in m:self.assertIn(m['related'],LAYERS)
  def test_local_skill_layers(self):
   for slug in ('deck','rw-macro-research','ob-insurance-course'):
    self.assertEqual(LAYERS['local-'+slug]['tier'],'core')
+ def test_workflow_layers(self):
+  self.assertEqual(LAYERS['jasper-workflow-trial-v010']['parent'],'jasper-workflow-trial-v020')
+  self.assertEqual(LAYERS['jasper-workflow-trial-v020']['tier'],'core')
+  for key in ('insurance-illustration-facts-candidate','oxr-document-parser-trial-20261210'):
+   self.assertEqual(LAYERS[key]['tier'],'special')
  def test_install_identity(self):
   with tempfile.TemporaryDirectory() as p:
    h=Path(p)

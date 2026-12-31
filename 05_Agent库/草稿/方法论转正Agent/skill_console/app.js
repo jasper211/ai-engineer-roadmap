@@ -43,7 +43,7 @@ const name=s=>s.body.slug||(s.id==='mattpocock-grill-me'?'grill-me':s.title);
 const author=s=>matt(s)?'Matt Pocock':pot(s)?'pstack':s.category;
 const local=s=>installed(s)||s.directory.local==='dependency';
 const badge=s=>s.directory.local==='check'?'安装待核':s.directory.local==='dependency'?'已安装依赖':installed(s)?(registered(s)?'已接入':'已安装') :trial(s)?'试用包':early(s)?'开发中':rule(s)?'工程原则':s.status;
-const shortName=s=>({'f195164dce0b4047877be0d4d78890c9':'Jev · 资料判断与复核分流','oxr-document-parser-trial-20261210':'OXR · 文档解析','jasper-workflow-trial-v010':'Jasper Workflow','report-trial-v07':'Report · v0.7','insurance-illustration-facts-candidate':'保险 PDF 事实抽取','archify-3.2.0-track':'Archify · v3.2.0'})[s.id]||name(s);
+const shortName=s=>({'f195164dce0b4047877be0d4d78890c9':'Jev · 资料判断与复核分流','oxr-document-parser-trial-20261210':'OXR · 文档解析','jasper-workflow-trial-v010':'Jasper Workflow · v0.1.0','jasper-workflow-trial-v020':'Jasper Workflow · v0.2.0','report-trial-v07':'Report · v0.7','insurance-illustration-facts-candidate':'保险 PDF 事实抽取 · 复核','archify-3.2.0-track':'Archify · v3.2.0'})[s.id]||name(s);
 const tone=s=>local(s)?'tag ok':trial(s)||s.directory.local==='check'?'tag test':'tag';
 const tierName=s=>scenes[s.directory.tier][0];
 const isTask=()=>Object.hasOwn(stages,view);
@@ -53,20 +53,20 @@ const tags={
  'grill-me':'明确需求、范围和验收条件','grilling':'分轮追问 · grill-me 的依赖',
  'Impeccable':'检查界面层级、布局、交互与响应式体验','UI UX Pro Max':'选择配色、字体、图表和组件规范',
  'Scrapling':'比较公开网页的采集与字段提取效果','Crawl4AI':'将获准网页整理为可引用的正文',
- 'rea-main-skill':'分析已有系统的操作路径与实现依据','jasper-workflow-trial-v010':'识别任务阶段，组织工作流和确认节点',
- 'report-trial-v07':'把演示稿与逐字稿整理成管理层报告','insurance-illustration-facts-candidate':'提取保险 PDF 金额、页码和脚注',
- 'oxr-document-parser-trial-20261210':'对照原页核查表格识别和漏项','f195164dce0b4047877be0d4d78890c9':'初筛 U20、U071 资料，标记待复核项'
+ 'rea-main-skill':'分析已有系统的操作路径与实现依据','jasper-workflow-trial-v020':'识别任务阶段，组织工作流和确认节点',
+ 'report-trial-v07':'把演示稿与逐字稿整理成管理层报告','insurance-illustration-facts-candidate':'独立复核已有字段、金额、页码和脚注',
+ 'oxr-document-parser-trial-20261210':'扫描页或复杂表格难读时辅助识别','f195164dce0b4047877be0d4d78890c9':'初筛 U20、U071 资料，标记待复核项'
 };
 function label(s){return tags[s.id]||tags[name(s)]||s.body.examples||s.body.purpose||s.body.summary}
 const curated={
- N:['grill-me','to-questionnaire','grill-with-docs','wayfinder','to-spec','architect','jasper-workflow-trial-v010'],
- T:['how','why','handoff','rea-main-skill','recall','blast-radius','ketchup','jasper-workflow-trial-v010'],
+ N:['grill-me','to-questionnaire','grill-with-docs','wayfinder','to-spec','architect','jasper-workflow-trial-v020'],
+ T:['how','why','handoff','rea-main-skill','recall','blast-radius','ketchup','jasper-workflow-trial-v020'],
  U:['Impeccable','UI UX Pro Max','prototype','arena','Frontend UI Engineering','Web Design Guidelines','Open Design'],
  D:['architect','wayfinder','to-tickets','Superpowers','tdd','code-review','diagnosing-bugs','Karpathy','REA','React Best'],
- R:['insurance-illustration-facts-candidate','local-ob-insurance-course','oxr-document-parser-trial-20261210','Jev资料判断','Scrapling','Crawl4AI','research','Firecrawl','PDF事实','保险PDF','Last30days','Knowledge Work','Financial Services','Agent Reach','Graphify','Paperless','OpenCLI','Skyvern','Jev','Obscura'],
+ R:['local-ob-insurance-course','insurance-illustration-facts-candidate','oxr-document-parser-trial-20261210','Jev资料判断','Scrapling','Crawl4AI','research','Firecrawl','PDF事实','保险PDF','Last30days','Knowledge Work','Financial Services','Agent Reach','Graphify','Paperless','OpenCLI','Skyvern','Jev','Obscura'],
  W:['report-trial-v07','local-ob-insurance-course','local-rw-macro-research','writing-shape','technical-writing','unslop','Archify','Humanizer','Report Skill','Diagram Design','HyperFrames','OpenMontage','Financial Services'],
  V:['blast-radius','code-review','benchmark-checklist','create-verification-skill','Jev资料判断','Impeccable','PDF事实','保险PDF','OXR','Scrapling','tdd'],
- H:['handoff','retro','correct','automate-me','writing-for-agents','jasper-workflow-trial-v010','Book-to-Skill','AI Memory','AI Agent Book']
+ H:['handoff','retro','correct','automate-me','writing-for-agents','jasper-workflow-trial-v020','Book-to-Skill','AI Memory','AI Agent Book']
 };
 // Explicit per-record recommendations. Do not infer from names, ranks or installation.
 const endorsements={
@@ -88,10 +88,11 @@ const endorsements={
   'mattpocock-tdd':'新增功能或修复缺陷时，先用测试描述预期行为，再验证实现。'
  },
  R:{
+  'local-ob-insurance-course':'提取 OB 产品小册子、产品手册和保单条款时，先核对已有版本，再按原页整理候选。客户方案系统内单独取字段，沿用该项目的 PDF 工具。',
   'local-rw-macro-research':'做汇率或宏观专题时，先对齐各家机构的预测期限和比较口径，再分析观点为何分叉、哪些条件会改变结论。',
   'f195164dce0b4047877be0d4d78890c9':'资料量大时，先对 U20、U071 的资料分流，标出需要人工复核的部分。',
   'dca6b31a80f84705a2d56b72b0aa294c':'从获准访问的公开网页取证时，可逐项核对标题、日期和正文。',
-  'oxr-document-parser-trial-20261210':'遇到复杂 PDF 表格时，可辅助识别，再对照原页核查金额、脚注和漏项。'
+
  },
  W:{
   'local-deck':'会议后需要向管理层讲清方案时，用完整逐字稿制作提案 PPT。需要独立阅读的文字报告时可选 Report。',
@@ -99,7 +100,7 @@ const endorsements={
   'pstack-technical-writing':'编写课件配套说明时，可将操作步骤、适用条件和参数参考分开。'
  },
  V:{
-  'local-ob-insurance-course':'审核港险培训课件时，按产品代际和算例回查原页、条款、金额与脚注，标清缺件和冲突。只需抽取字段时可选保险 PDF 事实抽取。',
+  'local-ob-insurance-course':'审核港险培训课件时，按产品代际和算例回查原页、条款、金额与脚注，标清缺件和冲突。独立复核已有字段时，可在专项能力里查找保险 PDF 事实抽取。',
   'pstack-blast-radius':'改动上线前，排查其他交付线、历史任务和重试路径是否受影响。',
   'mattpocock-code-review':'审查改动时，分别核对业务需求和项目工程规范。'
  },
@@ -117,7 +118,7 @@ function pickBadge(s,k){
  const tag=node('span',pickLabel(k),'tag endorsed');
  tag.title=endorsements[k][s.id];return tag
 }
-const ordered=['grill-me','architect','Impeccable','handoff','report-trial-v07','insurance-illustration-facts-candidate','jasper-workflow-trial-v010','blast-radius','UI UX Pro Max','wayfinder','Jev资料判断','Scrapling','prototype','arena','to-questionnaire','grill-with-docs','correct','automate-me','benchmark-checklist','tdd','retro'];
+const ordered=['grill-me','architect','Impeccable','handoff','report-trial-v07','local-ob-insurance-course','jasper-workflow-trial-v020','blast-radius','UI UX Pro Max','wayfinder','Jev资料判断','Scrapling','prototype','arena','to-questionnaire','grill-with-docs','correct','automate-me','benchmark-checklist','tdd','retro'];
 function pos(s,a){let i=a.findIndex(k=>k===s.id||k===name(s)||(!matt(s)&&!pot(s)&&s.title.includes(k)));return i<0?999:i}
 function classify(s){
  let stagesFor=Object.keys(stages).filter(k=>pos(s,curated[k])<999||k===s.body.stage)
@@ -182,7 +183,7 @@ function render(top=false){
   if(view==='recommended'&&k)return Object.keys(stages).indexOf(k)*10+Object.keys(endorsements[k]).indexOf(s.id);
   return Math.min(pos(s,curated[view]||ordered),installed(s)?100:trial(s)?130:early(s)||rule(s)?700:s.status==='已取代'?900:300);
  };
- const score=s=>!term?0:name(s).toLowerCase()===term||s.directory.entry===term?0:name(s).toLowerCase().includes(term)?1:tokens.every(t=>(s.title+label(s)).toLowerCase().includes(t))?2:3;
+ const score=s=>!term?0:s.id==='local-ob-insurance-course'&&/产品册子|产品小册子|产品手册|保单条款|ob入库/.test(term)&&!/独立复核/.test(term)?0:name(s).toLowerCase()===term||s.directory.entry===term?0:name(s).toLowerCase().includes(term)?1:tokens.every(t=>(s.title+label(s)).toLowerCase().includes(t))?2:3;
  rows=state.skills.filter(s=>(wide||matches(s,view))&&(!cat||cat===s.category)&&(!phase||phase===s.stage)&&(!st||(st==='入口'?local(s):st==='check'?s.directory.local==='check':!local(s)&&s.status===st||st==='已接入'&&registered(s)))&&tokens.every(t=>t==='已安装'?local(s):t==='已接入'?registered(s):t==='推荐'||t==='场景推荐'?visiblePicks(s).length>0:s.searchable.includes(t)));
  const scope=$('#scope');scope.replaceChildren();
  if(isTask()&&!wide&&!term&&!st&&!cat&&!phase){
@@ -234,6 +235,8 @@ const texts={
 };
 const receipts={'4d7f391eb3a4410ca48f90fd18fcfacd':'firecrawl-u071-20261014/原件验证结果.html','oxr-document-parser-trial-20261210':'oxr-trial-20261210/index.html','f195164dce0b4047877be0d4d78890c9':'jev-real-batch-20261023/验证报告.html','dca6b31a80f84705a2d56b72b0aa294c':'scrapling-u20-20261204/验证报告.html'};
 function example(s){
+ if(s.id==='local-ob-insurance-course'&&installed(s)&&['V','W'].includes(view)&&!searchAll()&&s.body.course_example)return s.body.course_example;
+ if(trial(s)&&['jasper-workflow-trial-v020','insurance-illustration-facts-candidate'].includes(s.id))return s.body.examples;
  if(s.directory.local==='dependency')return texts['grill-me'];
  if(s.directory.local==='check'&&registered(s))return '请只读核查「'+s.title+'」的本机入口、路径与登记信息，先不要重新安装或执行。';
  if(installed(s))return texts[name(s)]||texts[s.id]||s.body.examples;
@@ -303,7 +306,7 @@ function detail(s){
  const group=node('div',undefined,'relation');
  if(m.parent&&byId(m.parent)&&!trail.some(p=>p.id===m.parent))group.append(btn('查看主项 · '+name(byId(m.parent)),()=>follow(byId(m.parent)),'arrow'));
  if(other.length){
-  const fold=node('details');fold.append(node('summary',(s.id==='report-trial-v07'?'历史版本':'关联资料与依赖')+' · '+other.length));
+  const fold=node('details');fold.append(node('summary',(['report-trial-v07','jasper-workflow-trial-v020'].includes(s.id)?'历史版本':'关联资料与依赖')+' · '+other.length));
   for(const x of other)fold.append(btn(x.directory.role+'　'+name(x),()=>follow(x),'arrow'));
   group.append(fold)
  }
@@ -318,6 +321,13 @@ function detail(s){
   const reason=node('p',undefined,'pickReason');
   reason.append(pickBadge(s,k),node('span',endorsements[k][s.id]));d.append(reason)
  }
+ if(s.id==='local-ob-insurance-course'){
+  const fold=node('details');fold.append(node('summary','需要识别或独立复核时'));
+  for(const [id,title] of [['oxr-document-parser-trial-20261210','扫描页难读 · OXR'],['insurance-illustration-facts-candidate','复核已有字段 · 保险 PDF 试用包']]){
+   if(byId(id)&&!trail.some(p=>p.id===id))fold.append(btn(title,()=>follow(byId(id)),'arrow'));
+  }
+  group.append(fold)
+ }
  if(group.childNodes.length)d.append(group);
  if(m.tier!=='core'&&m.reason)d.append(node('p',tierName(s)+' · '+m.reason,'tierNote'));
  const sample=node('div',undefined,'sample'),prompt=example(s),action=m.local==='dependency'?'复制主项调用示例':installed(s)?'复制调用示例':trial(s)?'复制试用请求':'复制评估请求';
@@ -330,6 +340,10 @@ function detail(s){
  d.append(sample);
  const links=node('div',undefined,'links');
  if(b.source_url&&b.installation_result?.method!=='登记既有本机安装')links.append(link(b.source_url,b.source_url.includes('/evidence/')?'查看试用与证据':b.source_url.includes('github.com')?'GitHub 来源':'查看来源'));
+ if(s.id==='jasper-workflow-trial-v020'&&b.package_url){
+  const download=node('a','下载 v0.2.0 试用包');
+  download.href='/uploads/jasper-workflow-v0.2.0.zip';download.download='jasper-workflow-v0.2.0.zip';links.append(download)
+ }
  if(receipts[s.id])links.append(link('/evidence/'+receipts[s.id],'查看验证报告'));
  if(s.id==='mattpocock-grill-me')links.append(link('https://github.com/mattpocock/skills/blob/'+b.revision+'/skills/productivity/grill-me/SKILL.md','已登记版本'));
  d.append(links);
@@ -368,7 +382,7 @@ async function refresh(force=false){
  if(!data.inventory)throw Error('等待新版目录服务');
  state=data;
  for(let s of state.skills){
- classify(s);s.searchable=JSON.stringify([s.title,shortName(s),s.id,s.category,s.body,tierName(s),s.directory.entry,local(s)?'已安装':'',s.picks.map(pickLabel),author(s),badge(s),label(s),example(s),s.scenes.map(k=>scenes[k][0]),s.id==='mattpocock-handoff'?'六线交接 跨模型交接 项目交接':'',s.id==='insurance-illustration-facts-candidate'?'PDF脚注 计划书抽取 保险条款 保单条款 产品小册子':'',stages[s.stage]]).toLowerCase()
+ classify(s);s.searchable=JSON.stringify([s.title,shortName(s),s.id,s.category,s.body,tierName(s),s.directory.entry,local(s)?'已安装':'',s.picks.map(pickLabel),author(s),badge(s),label(s),example(s),s.scenes.map(k=>scenes[k][0]),s.id==='mattpocock-handoff'?'六线交接 跨模型交接 项目交接':'',s.id==='insurance-illustration-facts-candidate'?'PDF脚注 计划书复核 保险条款':'' ,stages[s.stage]]).toLowerCase()
  }
  pair=pair.filter(byId).slice(0,3);
  opts('#category',[...new Set([...data.categories,...state.skills.map(s=>s.category)])].map(v=>[v,v]));
