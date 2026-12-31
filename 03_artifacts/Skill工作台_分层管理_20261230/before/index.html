@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill 工作台 · Jasper</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#155746"/><path d="M8 11h12v6a6 6 0 0 1-12 0M14 26h6a7 7 0 0 0 7-7V9" stroke="white" stroke-width="2.8" fill="none"/></svg>Jasper <span>Skill 工作台</span></div>
+<div class="utility"><button id="audit">盘点说明</button><button id="history">操作记录</button><button id="inbox">素材收件箱</button></div><span id="connection" role="status">连接中</span><button id="open-intake" class="primary">添加素材</button></header>
+<main>
+<nav id="nav" aria-label="目录导航"></nav>
+<div id="browse">
+<section class="tools"><div class="line"><button id="menu">目录</button><h1 id="heading">全部能力</h1><span id="count" role="status"></span><button id="reset">重置</button><button id="compare">对比</button></div>
+<label class="search"><input id="search" type="search" placeholder="搜索名称或任务，如「六线 交接」「PDF 脚注」" aria-label="搜索能力"><kbd>/</kbd></label>
+<div class="filters">
+<select id="stage" aria-label="项目阶段"><option value="">全部阶段</option></select>
+<select id="category" aria-label="分类"><option value="">全部分类</option></select>
+<select id="status" aria-label="状态"><option value="">全部状态</option></select>
+<select id="sort" aria-label="排序"><option value="priority">推荐优先</option><option value="recent">最近更新</option><option value="name">按名称</option></select></div></section>
+<div id="list" aria-label="匹配结果"></div></div>
+<article id="detail" aria-label="能力详情"></article>
+</main>
+<dialog id="panel" aria-labelledby="panel-title"><div class="dialogTop"><h2 id="panel-title"></h2><button id="close">关闭</button></div>
+<section id="intake-panel" hidden><p>链接和图片保存在本机，提交后可在聊天中提出分析需求。</p><form id="intake"><div class="columns"><label>GitHub 链接 · 每行一个<textarea id="links" rows="3" placeholder="https://github.com/作者/仓库"></textarea></label><div><label>图片素材 · 每张最多 8 MB<input id="images" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><div id="paste" contenteditable="true" role="textbox" aria-label="截图粘贴区">点击这里粘贴截图</div><div id="files"></div></div></div><label>希望解决的问题<input id="note" placeholder="例如：整理研究资料，补充我的知识库"></label><button class="primary" id="save">保存素材</button><span id="message" role="status"></span></form></section>
+<section id="materials" hidden></section><section id="events" hidden></section><section id="other" hidden></section></dialog>
+<dialog id="confirm"><h2>确认接入</h2><div id="confirm-body"></div><p>确认后登记执行请求。请在聊天中让我执行，安装验证通过后才标记“已接入”。</p><button id="cancel">暂不接入</button><button id="approve" class="primary">确认这个版本</button><p id="confirm-error" role="alert"></p></dialog><div id="toast" role="status"></div>
+</body></html>

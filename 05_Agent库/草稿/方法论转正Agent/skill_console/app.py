@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local skill library. Browser intake and agent CLI share SQLite."""
 import argparse, base64, json, os, sqlite3, uuid
+from directory_layers import describe
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -26,7 +27,7 @@ def snapshot():
         materials = [dict(r) for r in c.execute('SELECT * FROM materials ORDER BY created DESC')]
         skills = [{**dict(r), 'body':json.loads(r['body'])} for r in c.execute('SELECT * FROM skills ORDER BY updated DESC')]
         events = [dict(r) for r in c.execute('SELECT * FROM events ORDER BY id DESC LIMIT 100')]
-    return dict(materials=materials, skills=skills, events=events, categories=CATEGORIES)
+    return dict(inventory=describe(skills), materials=materials, skills=skills, events=events, categories=CATEGORIES)
 
 def github_url(value):
     u=urlparse(value.strip())
@@ -125,6 +126,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.trusted(): return self.send(403,{'error':'仅允许本机来源'})
         path=urlparse(self.path).path
+        if path=='/favicon.ico':return self.send(204,b'', 'image/x-icon')
         if path=='/api/state':return self.send(200,snapshot())
         if path.startswith('/evidence/'):
             root=(DATA/'evidence').resolve()
